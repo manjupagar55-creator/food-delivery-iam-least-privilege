@@ -1,0 +1,30 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "StageBuildArtifacts",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject"
+      ],
+      "Resource": "arn:aws:s3:::foodapp-artifacts-mumbai/builds/*"
+    },
+    {
+      "Sid": "UpdateLambdaCode",
+      "Effect": "Allow",
+      "Action": [
+        "lambda:UpdateFunctionCode",
+        "lambda:GetFunctionConfiguration"
+      ],
+      "Resource": "arn:aws:lambda:ap-south-1:111122223333:function:foodapp-orders-api"
+    },
+    {
+      "Sid": "InvalidateCloudFrontCache",
+      "Effect": "Allow",
+      "Action": [
+        "cloudfront:CreateInvalidation"
+      ],
+      "Resource": "arn:aws:cloudfront::111122223333:distribution/E1234567890ABC"
+    }
+  ]
+}

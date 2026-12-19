@@ -1,0 +1,49 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadMenuAssets",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:GetObjectVersion"
+      ],
+      "Resource": "arn:aws:s3:::foodapp-menu-assets-mumbai/menus/*"
+    },
+    {
+      "Sid": "AccessOrdersTable",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:Query"
+      ],
+      "Resource": "arn:aws:dynamodb:ap-south-1:111122223333:table/foodapp-orders"
+    },
+    {
+      "Sid": "WriteLambdaLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": "arn:aws:logs:ap-south-1:111122223333:log-group:/aws/lambda/foodapp-orders:*"
+    },
+    {
+      "Sid": "ExplicitDenyDestructiveAndIAM",
+      "Effect": "Deny",
+      "Action": [
+        "iam:CreateUser",
+        "iam:AttachRolePolicy",
+        "s3:DeleteBucket",
+        "dynamodb:DeleteTable"
+      ],
+      "Resource": [
+        "arn:aws:iam::111122223333:role/*",
+        "arn:aws:s3:::foodapp-menu-assets-mumbai",
+        "arn:aws:dynamodb:ap-south-1:111122223333:table/foodapp-orders"
+      ]
+    }
+  ]
+}

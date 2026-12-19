@@ -1,0 +1,31 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadOrderLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:DescribeLogGroups",
+        "logs:DescribeLogStreams",
+        "logs:FilterLogEvents"
+      ],
+      "Resource": "arn:aws:logs:ap-south-1:111122223333:log-group:/aws/lambda/foodapp-orders:*"
+    },
+    {
+      "Sid": "ReadDashboardConfig",
+      "Effect": "Allow",
+      "Action": [
+        "cloudwatch:GetDashboard"
+      ],
+      "Resource": "arn:aws:cloudwatch::111122223333:dashboard/foodapp-mumbai-overview"
+    },
+    {
+      "Sid": "ReadCognitoPoolMetadata",
+      "Effect": "Allow",
+      "Action": [
+        "cognito-idp:DescribeUserPool"
+      ],
+      "Resource": "arn:aws:cognito-idp:ap-south-1:111122223333:userpool/ap-south-1_FoodAppPool"
+    }
+  ]
+}
