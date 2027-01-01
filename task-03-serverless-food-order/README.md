@@ -1,24 +1,23 @@
- Task 03 – Serverless Application Design
+Task 03 – Serverless Application Design
 
-Project
-Serverless Food Ordering System
+ Project
+Serverless Food Ordering System (`POST /orders`)
 
-Objective
-To build a simple serverless application that receives food orders, processes them using AWS Lambda, and stores order details in Amazon DynamoDB.
+ End-to-End Flow
+`Customer → Amazon API Gateway (HTTP API) → AWS Lambda (Python 3.13) → Amazon DynamoDB`
 
-AWS Services
-- Amazon API Gateway: Receives HTTP requests.
-- AWS Lambda: Executes the Python order-processing function.
-- Amazon DynamoDB: Stores food order information.
+- Trigger: Amazon API Gateway (`POST /orders`)
+- Function: AWS Lambda (`src/lambda_function.py`)
+- Storage: Amazon DynamoDB (`FoodOrders` table)
 
- Application Flow
-Customer → API Gateway → AWS Lambda → DynamoDB
+ Repository Structure
+- `src/lambda_function.py` – Lambda handler with input validation and cold-start optimization.
+- `tests/test_lambda_function.py` – Unit tests using `unittest` and `unittest.mock` (no AWS account required).
+- `architecture.md` – Detailed architecture, cold-start, and timeout decisions.
+- `requirements.txt` – Python dependencies (`boto3`).
 
- Implementation
-The Lambda handler, unit tests, architecture documentation, and configuration details will be added here.
-
- Testing
-Unit tests will verify the Lambda handler's behaviour.
-
-Cold Start and Timeout
-The implementation will reuse AWS SDK resources where possible and use an appropriate Lambda timeout.
+ How to Run Unit Tests Locally
+1. Clone the repository and navigate to this folder:
+   ```bash
+   git clone [https://github.com/manjupagar55-creator/food-delivery-iam-least-privilege.git](https://github.com/manjupagar55-creator/food-delivery-iam-least-privilege.git)
+   cd food-delivery-iam-least-privilege/task-03-serverless-food-order
